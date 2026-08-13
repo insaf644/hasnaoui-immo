@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hasnaoui Immo | Agence Immobilière</title>
+<meta name="description" content="Hasnaoui Immo — Vente, achat et location de biens immobiliers à Oran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --ivory:#fbf8f2;--cream:#f1e8d9;--beige:#dfd0b8;
+ --gold:#c6a15b;--gold-dark:#8e6b34;--ink:#24221e;
+ --muted:#777269;--white:#fff;--line:rgba(36,34,30,.10);
+ --shadow:0 25px 70px rgba(48,39,27,.10);--ease:.3s ease;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--ivory);color:var(--ink);line-height:1.6}
+body.lock{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1240px,calc(100% - 40px));margin:auto}
+.navbar{position:fixed;inset:0 0 auto;z-index:1000;background:rgba(251,248,242,.92);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:var(--ease)}
+.navbar.scrolled{border-color:var(--line);box-shadow:0 10px 40px rgba(0,0,0,.05)}
+.nav-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);font-family:"Playfair Display",serif;color:var(--gold-dark);font-size:19px}
+.brand-text{font-family:"Playfair Display",serif;letter-spacing:2px;font-size:18px}
+.brand-text span{color:var(--gold-dark)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:11px;font-weight:700;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav-pill{padding:9px 17px;border:1px solid var(--gold);border-radius:100px;color:var(--gold-dark)!important}
+.mobile-menu{display:none;border:0;background:none;font-size:24px}
+
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:linear-gradient(90deg,rgba(17,16,14,.82),rgba(17,16,14,.47),rgba(17,16,14,.08)),url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90") center/cover}
+.hero-content{padding-top:80px;color:white}
+.hero-line{display:flex;align-items:center;gap:12px;color:#e3cd98;font-size:10px;font-weight:800;letter-spacing:4px;text-transform:uppercase;margin-bottom:24px}
+.hero-line:before{content:"";width:45px;height:1px;background:#e3cd98}
+.hero h1{max-width:820px;font-family:"Playfair Display",serif;font-size:clamp(54px,7vw,94px);font-weight:400;line-height:.98;letter-spacing:-2px}
+.hero h1 em{font-style:normal;color:#e3cd98}
+.hero p{max-width:600px;margin:27px 0 34px;color:rgba(255,255,255,.78);font-size:15px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:48px;padding:0 23px;display:inline-flex;align-items:center;justify-content:center;border-radius:100px;border:1px solid transparent;font-size:11px;font-weight:800;transition:var(--ease)}
+.btn-gold{background:var(--gold);color:white}.btn-gold:hover{background:var(--gold-dark);transform:translateY(-2px)}
+.btn-outline{border-color:rgba(255,255,255,.55);color:white;background:rgba(255,255,255,.04)}.btn-outline:hover{background:white;color:var(--ink)}
+.hero-bottom{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:9px;letter-spacing:3px;text-transform:uppercase}
+
+.section{padding:105px 0}
+.eyebrow{color:var(--gold-dark);font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase}
+.section-title{margin-top:8px;font-family:"Playfair Display",serif;font-size:clamp(40px,5vw,62px);font-weight:400;line-height:1.04}
+.section-text{max-width:680px;margin-top:17px;color:var(--muted)}
+.agence{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.agence-image{width:100%;height:570px;object-fit:cover}
+.agence-copy p{margin-top:17px;color:var(--muted)}
+.quote{margin-top:28px;padding-left:20px;border-left:2px solid var(--gold);font-family:"Playfair Display",serif;font-size:21px}
+.stats{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{padding-top:16px;border-top:1px solid var(--line)}
+.stat strong{display:block;font-family:"Playfair Display",serif;font-size:29px;font-weight:400;color:var(--gold-dark)}
+.stat span{color:var(--muted);font-size:10px}
+
+.catalogue-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+.catalogue-count{padding:14px 20px;background:white;border:1px solid var(--line);min-width:145px}
+.catalogue-count strong{display:block;font-family:"Playfair Display",serif;font-size:29px;color:var(--gold-dark)}
+.catalogue-count span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+.filters{background:white;border:1px solid var(--line);padding:9px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:6px;box-shadow:var(--shadow);margin-bottom:40px}
+.filter{padding:9px 14px;border-right:1px solid var(--line)}
+.filter label{display:block;color:var(--gold-dark);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.filter input,.filter select{width:100%;border:0;outline:0;background:transparent;margin-top:3px;color:var(--ink);font-size:12px}
+.filter-button{border:0;padding:0 20px;background:var(--ink);color:white;border-radius:3px;font-size:11px;font-weight:800}
+.filter-button:hover{background:var(--gold-dark)}
+
+.property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.property{background:white;border:1px solid var(--line);overflow:hidden;transition:var(--ease)}
+.property:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.property-photo{height:255px;position:relative;overflow:hidden;background:var(--cream)}
+.property-photo img{width:100%;height:100%;object-fit:cover;transition:.6s ease}
+.property:hover .property-photo img{transform:scale(1.05)}
+.property-badge{position:absolute;top:16px;left:16px;padding:7px 10px;background:rgba(255,255,255,.93);color:var(--gold-dark);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.reference{position:absolute;right:14px;bottom:14px;padding:5px 8px;background:rgba(20,20,20,.55);color:white;font-size:8px}
+.property-body{padding:21px}
+.property-type{color:var(--gold-dark);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.property-title{margin-top:6px;font-family:"Playfair Display",serif;font-size:23px;font-weight:500;line-height:1.16}
+.property-location{margin-top:4px;color:var(--muted);font-size:10px}
+.property-price{margin-top:17px;color:var(--gold-dark);font-size:15px;font-weight:800}
+.property-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.meta{padding:6px 8px;background:var(--cream);color:var(--muted);font-size:8px}
+.property-footer{display:flex;justify-content:space-between;align-items:center;margin-top:17px}
+.status{font-size:8px;font-weight:800;color:#71805c}
+.details-btn{border:0;background:none;color:var(--ink);font-size:9px;font-weight:800}
+.details-btn:hover{color:var(--gold-dark)}
+.no-results{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
+
+.bank-notice{margin-top:42px;padding:24px 27px;background:var(--cream);border-left:2px solid var(--gold)}
+.bank-notice strong{display:block;color:var(--gold-dark);font-size:9px;letter-spacing:1.5px}
+.bank-notice p{margin-top:5px;color:var(--muted);font-size:11px}
+
+.contact{background:var(--ink);color:white}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}
+.contact .eyebrow{color:#dfc990}
+.contact .section-title{color:white}
+.contact-description{margin-top:18px;color:rgba(255,255,255,.58)}
+.contact-list{margin-top:28px}
+.contact-item{display:flex;align-items:center;gap:17px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.contact-number{width:32px;color:#dfc990;font-size:9px}
+.contact-item small{display:block;color:#dfc990;font-size:8px;letter-spacing:2px;text-transform:uppercase}
+.contact-item span{display:block;margin-top:3px;color:rgba(255,255,255,.84);font-size:13px}
+.contact-card{padding:44px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.contact-card h3{font-family:"Playfair Display",serif;font-size:36px;font-weight:400}
+.contact-card p{margin:13px 0 23px;color:rgba(255,255,255,.58)}
+.phone-buttons{display:flex;flex-direction:column;gap:9px}
+.phone-button{width:100%;min-height:45px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);color:white;font-size:11px;font-weight:700}
+.phone-button:hover{background:white;color:var(--ink)}
+.social-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.social-button{min-height:43px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);color:white;font-size:10px;font-weight:700}
+.social-button:hover{background:#fff;color:var(--ink)}
+
+footer{padding:40px 0;background:#1b1a18;color:white}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer-brand{font-family:"Playfair Display",serif;letter-spacing:2px}.footer-brand span{color:#dfc990}
+.footer-copy{color:rgba(255,255,255,.4);font-size:9px}
+
+.modal{position:fixed;inset:0;z-index:3000;display:none;place-items:center;padding:18px;background:rgba(20,18,15,.82);backdrop-filter:blur(9px)}
+.modal.open{display:grid}
+.modal-box{width:min(950px,100%);max-height:92vh;overflow:auto;background:var(--ivory);position:relative}
+.close{position:absolute;right:15px;top:15px;z-index:5;width:39px;height:39px;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-size:22px}
+.modal-grid{display:grid;grid-template-columns:1.1fr .9fr}
+.modal-image{width:100%;height:100%;min-height:520px;object-fit:cover}
+.modal-content{padding:52px 38px}
+.modal-ref{color:var(--gold-dark);font-size:9px;font-weight:800;letter-spacing:2px}
+.modal-content h2{margin-top:8px;font-family:"Playfair Display",serif;font-size:42px;font-weight:400;line-height:1.1}
+.modal-content .price{margin-top:18px;color:var(--gold-dark);font-size:17px;font-weight:800}
+.modal-content .location{margin-top:6px;color:var(--muted);font-size:11px}
+.modal-details{display:flex;flex-wrap:wrap;gap:6px;margin-top:23px}
+.modal-description{margin-top:23px;color:var(--muted);font-size:12px}
+
+@media(max-width:1000px){
+ .nav-links{display:none}.mobile-menu{display:block}
+ .agence,.contact-grid{grid-template-columns:1fr}
+ .property-grid{grid-template-columns:repeat(2,1fr)}
+ .filters{grid-template-columns:1fr 1fr}
+ .filter{border-right:0;border-bottom:1px solid var(--line)}
+}
+@media(max-width:650px){
+ .container{width:calc(100% - 28px)}.section{padding:78px 0}
+ .hero h1{font-size:51px}.hero p{font-size:13px}
+ .catalogue-head{flex-direction:column;align-items:flex-start}
+ .property-grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}.modal-grid{grid-template-columns:1fr}
+ .modal-image{height:300px;min-height:300px}.modal-content{padding:34px 24px}
+ .modal-content h2{font-size:34px}.contact-card{padding:29px}
+ .footer{flex-direction:column;align-items:flex-start}.social-buttons{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header class="navbar" id="navbar">
+<div class="container nav-inner">
+<a href="#accueil" class="brand"><div class="brand-logo">H</div><div class="brand-text">HASNAOUI <span>IMMO</span></div></a>
+<nav><ul class="nav-links">
+<li><a href="#agence">L'agence</a></li>
+<li><a href="#biens">Nos biens</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="https://maps.app.goo.gl/gco5Nh7mqH9GAtsj9?g_st=iwb" target="_blank" rel="noopener" class="nav-pill">Nous trouver</a></li>
+</ul></nav>
+<button class="mobile-menu" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</div>
+</header>
+
+<section class="hero" id="accueil">
+<div class="container hero-content">
+<div class="hero-line">Agence immobilière</div>
+<h1>L'immobilier<br>avec <em>élégance.</em></h1>
+<p>Hasnaoui Immo accompagne vos projets d'achat, de vente et de location avec une approche professionnelle, claire et attentive.</p>
+<div class="hero-buttons">
+<a href="#biens" class="btn btn-gold">Découvrir nos biens</a>
+<a href="#contact" class="btn btn-outline">Contacter l'agence</a>
+</div>
+</div>
+<div class="hero-bottom">Découvrir ↓</div>
+</section>
+
+<section class="section" id="agence">
+<div class="container agence">
+<img class="agence-image" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=90" alt="Immobilier Hasnaoui Immo">
+<div class="agence-copy">
+<span class="eyebrow">Notre agence</span>
+<h2 class="section-title">Une autre vision de l'immobilier.</h2>
+<p>Hasnaoui Immo accompagne ses clients dans leurs projets immobiliers à Oran avec une attention particulière portée à leurs besoins et à leurs objectifs.</p>
+<p>Notre mission est de faciliter la recherche, la vente et la location de biens grâce à une présentation claire et professionnelle.</p>
+<div class="quote">« Votre projet mérite une attention particulière. »</div>
+<div class="stats">
+<div class="stat"><strong id="statProperties">0</strong><span>Biens au catalogue</span></div>
+<div class="stat"><strong>03</strong><span>Lignes directes</span></div>
+<div class="stat"><strong>01</strong><span>Agence à Oran</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="biens">
+<div class="container">
+<div class="catalogue-head">
+<div>
+<span class="eyebrow">Sélection immobilière</span>
+<h2 class="section-title">Nos biens</h2>
+<p class="section-text">Découvrez notre catalogue immobilier et utilisez les filtres pour trouver le bien correspondant à votre recherche.</p>
+</div>
+<div class="catalogue-count"><strong id="count">0</strong><span>Biens au catalogue</span></div>
+</div>
+
+<div class="filters">
+<div class="filter"><label>Recherche</label><input id="search" type="text" placeholder="F3, Canastel, 2 milliards..."></div>
+<div class="filter"><label>Type</label><select id="typeFilter"><option value="">Tous les types</option><option>F2</option><option>F3</option><option>F4</option><option>F5</option><option>T4</option><option>Villa</option><option>Penthouse</option><option>Duplex</option></select></div>
+<div class="filter"><label>Localisation</label><select id="locationFilter"><option value="">Toutes les zones</option><option>Bir El Djir</option><option>Choupo</option><option>Fernand Ville</option><option>Fernandville</option><option>Melinum</option><option>Canastel</option><option>Belgaid</option><option>Oran</option></select></div>
+<div class="filter"><label>Statut</label><select id="statusFilter"><option value="">Tous</option><option value="oui">Disponible</option><option value="non">Non disponible</option><option value="Coopérative">Coopérative</option><option value="///">Non précisé</option></select></div>
+<button class="filter-button" onclick="resetFilters()">Réinitialiser</button>
+</div>
+
+<div class="property-grid" id="propertyGrid"></div>
+
+<div class="bank-notice">
+<strong>INFORMATION IMPORTANTE</strong>
+<p>Hasnaoui Immo ne traite pas les crédits et ne propose pas de financement bancaire.</p>
+</div>
+</div>
+</section>
+
+<section class="section contact" id="contact">
+<div class="container contact-grid">
+<div>
+<span class="eyebrow">Parlons de votre projet</span>
+<h2 class="section-title">Votre projet commence ici.</h2>
+<p class="contact-description">Une question sur un bien ? Vous souhaitez acheter, vendre ou louer ? Notre équipe est à votre écoute.</p>
+<div class="contact-list">
+<a class="contact-item" href="tel:+213770243933"><div class="contact-number">01</div><div><small>Téléphone</small><span>0770 24 39 33</span></div></a>
+<a class="contact-item" href="tel:+213770411078"><div class="contact-number">02</div><div><small>Téléphone</small><span>0770 41 10 78</span></div></a>
+<a class="contact-item" href="tel:+213559802253"><div class="contact-number">03</div><div><small>Téléphone</small><span>0559 80 22 53</span></div></a>
+<a class="contact-item" href="https://maps.app.goo.gl/gco5Nh7mqH9GAtsj9?g_st=iwb" target="_blank" rel="noopener"><div class="contact-number">04</div><div><small>Localisation</small><span>Bir El Djir — Oran · Voir sur Google Maps</span></div></a>
+</div>
+</div>
+
+<div class="contact-card">
+<h3>Parlons immobilier.</h3>
+<p>Contactez-nous directement ou retrouvez-nous sur nos réseaux sociaux.</p>
+<div class="phone-buttons">
+<a href="tel:+213770243933" class="phone-button">0770 24 39 33</a>
+<a href="tel:+213770411078" class="phone-button">0770 41 10 78</a>
+<a href="tel:+213559802253" class="phone-button">0559 80 22 53</a>
+</div>
+<div class="social-buttons">
+<a class="social-button" href="https://www.instagram.com/hasnaouiimmo/?__pwa=1" target="_blank" rel="noopener">Instagram</a>
+<a class="social-button" href="https://www.tiktok.com/@hasnaouiimmo?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener">TikTok</a>
+</div>
+<a href="https://maps.app.goo.gl/gco5Nh7mqH9GAtsj9?g_st=iwb" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;margin-top:9px">📍 Ouvrir Google Maps</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container footer">
+<div class="footer-brand">HASNAOUI <span>IMMO</span></div>
+<div class="footer-copy">© 2026 Hasnaoui Immo — Tous droits réservés.</div>
+</div>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()" aria-label="Fermer">×</button>
+<div class="modal-grid">
+<img id="modalImage" class="modal-image" src="" alt="">
+<div class="modal-content">
+<div id="modalRef" class="modal-ref"></div>
+<h2 id="modalTitle"></h2>
+<div id="modalPrice" class="price"></div>
+<div id="modalLocation" class="location"></div>
+<div id="modalDetails" class="modal-details"></div>
+<p id="modalDescription" class="modal-description"></p>
+<a href="#contact" onclick="closeModal()" class="btn btn-gold" style="margin-top:28px">Contacter l'agence</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const fallbackImage="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85";
+
+const properties=[
+{id:"HI-001",type:"F4",title:"F4 — Bir El Djir",location:"Bir El Djir",price:"24 500 000 DA",surface:"150 m²",floor:"1er étage",status:"oui",transaction:"Vente",reference:"HI-001",description:"Appartement F4 situé à Bir El Djir, au 1er étage, d'une superficie de 150 m²."},
+{id:"HI-002",type:"F2 / F3 / F4",title:"F2 / F3 / F4 — Choupo",location:"Choupo",price:"2.350 milliards",surface:"70 / 82 / 103 / 138 m²",floor:"///",status:"oui",transaction:"Vente",reference:"HI-002",description:"Plusieurs typologies disponibles à Choupo. Surfaces proposées : 70, 82, 103 et 138 m²."},
+{id:"HI-003",type:"F3",title:"F3 — Fernand Ville",location:"Fernand Ville",price:"2.850 milliards",surface:"128 m²",floor:"///",status:"oui",transaction:"Vente",reference:"HI-003",description:"Appartement F3 de 128 m² situé à Fernand Ville."},
+{id:"HI-004",type:"F3",title:"F3 — Bir El Djir",location:"Bir El Djir",price:"2.150 milliards",surface:"97 m²",floor:"2ème / 3ème / 5ème",status:"oui",transaction:"Vente",reference:"HI-004",description:"F3 de 97 m² disponible à plusieurs étages à Bir El Djir."},
+{id:"HI-005",type:"F3 / F4",title:"F3 / F4 — Melinum",location:"Melinum",price:"Prix sur demande",surface:"88 / 97 / 123 / 145 m²",floor:"///",status:"oui",transaction:"Vente",reference:"HI-005",description:"F3 et F4 disponibles à Melinum avec plusieurs superficies."},
+{id:"HI-006",type:"Villa",title:"Villa — Oran",location:"Oran",price:"65 / 25 / 35 millions",surface:"790 m²",floor:"///",status:"non",transaction:"Vente",reference:"HI-006",description:"Villa située à Oran. Les informations de prix sont à confirmer."},
+{id:"HI-007",type:"F4",title:"F4 — Melinum",location:"Melinum",price:"2.400 milliards",surface:"110 m²",floor:"1er étage",status:"oui",transaction:"Vente",reference:"HI-007",description:"F4 de 110 m² situé au 1er étage à Melinum."},
+{id:"HI-008",type:"F3",title:"F3 — Melinum",location:"Melinum",price:"1.900 milliards",surface:"100 m²",floor:"1er étage",status:"oui",transaction:"Vente",reference:"HI-008",description:"F3 de 100 m² au 1er étage à Melinum."},
+{id:"HI-009",type:"Villa",title:"Villa — Canastel",location:"Canastel",price:"12 milliards",surface:"206 m²",floor:"///",status:"oui",transaction:"Vente",reference:"HI-009",description:"Villa située à Canastel, d'une superficie de 206 m²."},
+{id:"HI-010",type:"Penthouse / F3",title:"Penthouse / F3 — Belgaid",location:"Belgaid",price:"Prix sur demande",surface:"140 m²",floor:"7ème étage",status:"///",transaction:"Vente",reference:"HI-010",description:"Penthouse / F3 de 140 m² au 7ème étage à Belgaid."},
+{id:"HI-011",type:"Duplex / T4",title:"Duplex / T4 — Melinum",location:"Melinum",price:"5.200 milliards",surface:"200 m²",floor:"9ème étage",status:"///",transaction:"Vente",reference:"HI-011",description:"Duplex / T4 de 200 m² au 9ème étage à Melinum."},
+{id:"HI-012",type:"F3",title:"F3 — Fernandville",location:"Fernandville",price:"1.800 milliards",surface:"86 m²",floor:"5ème étage",status:"oui",transaction:"Vente",reference:"HI-012",description:"F3 de 86 m² au 5ème étage à Fernandville."},
+{id:"HI-013",type:"F4 / F5",title:"F4 / F5 — Belgaid",location:"Belgaid",price:"F4 : 2.667 milliards / F5 : 3.050 milliards",surface:"127 / 146 m²",floor:"1 / 2 / 6 / 7ème",status:"oui",transaction:"Vente",reference:"HI-013",description:"F4 et F5 disponibles à Belgaid avec plusieurs étages."},
+{id:"HI-014",type:"F2",title:"F2 — Melinum",location:"Melinum",price:"1 milliard 500",surface:"83 m²",floor:"7ème étage",status:"oui",transaction:"Vente",reference:"HI-014",description:"F2 de 83 m² au 7ème étage à Melinum."},
+{id:"HI-015",type:"Villa",title:"Villa — Belgaid",location:"Belgaid",price:"7.500 milliards",surface:"231 m²",floor:"///",status:"oui",transaction:"Vente",reference:"HI-015",description:"Villa de 231 m² située à Belgaid."},
+{id:"HI-016",type:"F2",title:"F2 — Melinum",location:"Melinum",price:"1 milliard 250",surface:"64 m²",floor:"1er étage",status:"oui",transaction:"Vente",reference:"HI-016",description:"F2 de 64 m² au 1er étage à Melinum."},
+{id:"HI-017",type:"F4",title:"F4 — Oran",location:"Oran",price:"2.350 milliards",surface:"105 m²",floor:"Plusieurs étages",status:"oui",transaction:"Vente",reference:"HI-017",description:"F4 de 105 m² disponible à plusieurs étages."},
+{id:"HI-018",type:"F4",title:"F4 — Belgaid",location:"Belgaid",price:"1.900 milliards",surface:"138 m²",floor:"2ème étage",status:"oui",transaction:"Vente",reference:"HI-018",description:"F4 de 138 m² au 2ème étage à Belgaid."},
+{id:"HI-019",type:"F3",title:"F3 — Fernandville",location:"Fernandville",price:"2 milliards",surface:"86 m²",floor:"6ème étage",status:"oui",transaction:"Vente",reference:"HI-019",description:"F3 de 86 m² au 6ème étage à Fernandville."},
+{id:"HI-020",type:"Villa",title:"Villa — Fernandville",location:"Fernandville",price:"9.500 milliards",surface:"190 m²",floor:"2 étages",status:"Coopérative",transaction:"Vente",reference:"HI-020",description:"Villa de 190 m² sur deux étages à Fernandville."},
+{id:"HI-021",type:"F3",title:"F3 — Melinum",location:"Melinum",price:"2.350 milliards",surface:"117 m²",floor:"2ème / 3ème étage",status:"///",transaction:"Vente",reference:"HI-021",description:"F3 de 117 m² disponible au 2ème ou 3ème étage à Melinum."},
+{id:"HI-022",type:"F4",title:"F4 — Canastel",location:"Canastel",price:"2.850 milliards",surface:"138 m²",floor:"Plusieurs étages",status:"///",transaction:"Vente",reference:"HI-022",description:"F4 de 138 m² disponible à plusieurs étages à Canastel."},
+{id:"HI-023",type:"F4 / T4",title:"F4 / T4 — Melinum",location:"Melinum",price:"F4 : 2.100 / T4 : 1.900 milliards",surface:"88 / 100 m²",floor:"Plusieurs étages",status:"oui",transaction:"Vente",reference:"HI-023",description:"F4 et T4 disponibles à Melinum."},
+{id:"HI-024",type:"F4",title:"F4 — Canastel",location:"Canastel",price:"2.450 milliards",surface:"137 m²",floor:"Plusieurs étages",status:"oui",transaction:"Vente",reference:"HI-024",description:"F4 de 137 m² à Canastel."},
+{id:"HI-025",type:"F3",title:"F3 — Bir El Djir",location:"Bir El Djir",price:"1.962 milliards",surface:"109 m²",floor:"4ème étage — projet en finition",status:"oui",transaction:"Vente",reference:"HI-025",description:"F3 de 109 m² dans un projet en finition à Bir El Djir."},
+{id:"HI-026",type:"F4",title:"F4 — Bir El Djir",location:"Bir El Djir",price:"2.016 milliards",surface:"112 m²",floor:"6ème étage — projet en finition",status:"oui",transaction:"Vente",reference:"HI-026",description:"F4 de 112 m² dans un projet en finition à Bir El Djir."},
+{id:"HI-027",type:"T4",title:"T4 — Bir El Djir",location:"Bir El Djir",price:"2.100 milliards",surface:"///",floor:"8ème étage — projet en finition",status:"oui",transaction:"Vente",reference:"HI-027",description:"T4 dans un projet en finition à Bir El Djir."},
+{id:"HI-028",type:"F4",title:"F4 — Choupo",location:"Choupo",price:"2 milliards 350",surface:"120 m²",floor:"2ème / 4ème / 6ème",status:"oui",transaction:"Vente",reference:"HI-028",description:"F4 de 120 m² disponible à plusieurs étages à Choupo."},
+{id:"HI-029",type:"Penthouse / F3",title:"Penthouse / F3 — Belgaid",location:"Belgaid",price:"2 milliards",surface:"140 m²",floor:"Dernier étage",status:"oui",transaction:"Vente",reference:"HI-029",description:"Penthouse / F3 de 140 m² au dernier étage à Belgaid."},
+{id:"HI-030",type:"F2",title:"F2 — Informations à compléter",location:"///",price:"Prix sur demande",surface:"///",floor:"///",status:"oui",transaction:"Vente",reference:"HI-030",description:"Fiche immobilière en attente de complément d'informations."},
+{id:"HI-031",type:"Villa",title:"Villa — Fernand Ville",location:"Fernand Ville",price:"7 milliards",surface:"170 m²",floor:"///",status:"oui",transaction:"Vente",reference:"HI-031",description:"Villa de 170 m² située à Fernand Ville."},
+{id:"HI-032",type:"F5",title:"F5 avec parking — Fernand Ville",location:"Fernand Ville",price:"3 milliards + parking",surface:"160 m²",floor:"2ème étage",status:"oui",transaction:"Vente",reference:"HI-032",description:"F5 de 160 m² au 2ème étage à Fernand Ville, avec parking."}
+];
+
+function renderProperties(list=properties){
+ const grid=document.getElementById("propertyGrid");
+ grid.innerHTML="";
+ document.getElementById("count").textContent=list.length;
+ document.getElementById("statProperties").textContent=properties.length;
+ if(!list.length){
+  grid.innerHTML='<div class="no-results"><h3 style="font-family:Playfair Display,serif;font-size:28px;font-weight:400">Aucun bien trouvé</h3><p style="margin-top:8px">Essayez de modifier vos critères de recherche.</p></div>';
+  return;
+ }
+ list.forEach(p=>{
+  const article=document.createElement("article");
+  article.className="property";
+  article.innerHTML=`
+  <div class="property-photo">
+   <img src="${p.image||fallbackImage}" alt="${p.title}" onerror="this.src='${fallbackImage}'">
+   <div class="property-badge">${p.transaction}</div>
+   <div class="reference">${p.reference}</div>
+  </div>
+  <div class="property-body">
+   <div class="property-type">${p.type}</div>
+   <h3 class="property-title">${p.title}</h3>
+   <div class="property-location">📍 ${p.location}</div>
+   <div class="property-price">${p.price}</div>
+   <div class="property-meta">
+    <span class="meta">${p.surface||"Surface ///"}</span>
+    <span class="meta">${p.floor||"Étage ///"}</span>
+    <span class="meta">${p.status==="oui"?"Disponible":p.status}</span>
+   </div>
+   <div class="property-footer">
+    <div class="status">${p.status==="oui"?"● Disponible":"● À confirmer"}</div>
+    <button class="details-btn" onclick="openModal('${p.id}')">VOIR LE BIEN →</button>
+   </div>
+  </div>`;
+  grid.appendChild(article);
+ });
+}
+
+function applyFilters(){
+ const search=document.getElementById("search").value.toLowerCase().trim();
+ const type=document.getElementById("typeFilter").value.toLowerCase();
+ const location=document.getElementById("locationFilter").value.toLowerCase();
+ const status=document.getElementById("statusFilter").value;
+ const filtered=properties.filter(p=>{
+  const text=`${p.type} ${p.title} ${p.location} ${p.price} ${p.surface} ${p.floor} ${p.reference}`.toLowerCase();
+  return (!search||text.includes(search)) &&
+         (!type||p.type.toLowerCase().includes(type)) &&
+         (!location||p.location.toLowerCase().includes(location)) &&
+         (!status||p.status===status);
+ });
+ renderProperties(filtered);
+}
+["search","typeFilter","locationFilter","statusFilter"].forEach(id=>{
+ document.getElementById(id).addEventListener(id==="search"?"input":"change",applyFilters);
+});
+function resetFilters(){
+ document.getElementById("search").value="";
+ document.getElementById("typeFilter").value="";
+ document.getElementById("locationFilter").value="";
+ document.getElementById("statusFilter").value="";
+ renderProperties();
+}
+function openModal(id){
+ const p=properties.find(x=>x.id===id); if(!p)return;
+ document.getElementById("modalImage").src=p.image||fallbackImage;
+ document.getElementById("modalRef").textContent=p.reference;
+ document.getElementById("modalTitle").textContent=p.title;
+ document.getElementById("modalPrice").textContent=p.price;
+ document.getElementById("modalLocation").textContent="📍 "+p.location;
+ document.getElementById("modalDetails").innerHTML=`
+ <span class="meta">${p.type}</span><span class="meta">${p.surface||"Surface ///"}</span>
+ <span class="meta">${p.floor||"Étage ///"}</span><span class="meta">${p.status==="oui"?"Disponible":p.status}</span>`;
+ document.getElementById("modalDescription").textContent=p.description||"Aucune description disponible.";
+ document.getElementById("modal").classList.add("open");
+ document.body.classList.add("lock");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open");document.body.classList.remove("lock")}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+window.addEventListener("scroll",()=>document.getElementById("navbar").classList.toggle("scrolled",scrollY>30));
+function toggleMenu(){
+ const nav=document.querySelector(".nav-links");
+ if(nav.style.display==="flex"){nav.style.display="";return}
+ nav.style.display="flex";nav.style.position="absolute";nav.style.top="82px";nav.style.left="0";nav.style.right="0";
+ nav.style.padding="22px";nav.style.background="rgba(251,248,242,.98)";nav.style.flexDirection="column";nav.style.alignItems="flex-start";
+}
+renderProperties();
+</script>
+</body>
+</html>
